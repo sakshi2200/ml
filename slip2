@@ -24,3 +24,37 @@ print("Predicted House Price:", predicted_price)
 
 
 #q2
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import AgglomerativeClustering
+from scipy.cluster.hierarchy import dendrogram, linkage
+dataset = pd.read_csv("Wholesale customers data.csv")
+print(dataset.head())
+X = dataset[['Fresh', 'Milk', 'Grocery', 'Frozen', 'Detergents_Paper',
+'Delicassen']]
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+plt.figure(figsize=(12, 6))
+linked = linkage(X_scaled, method='ward')
+dendrogram(linked)
+plt.title("Dendrogram - Wholesale Customers")
+plt.xlabel("Customers")
+plt.ylabel("Euclidean Distance")
+plt.show()
+model = AgglomerativeClustering( n_clusters=3,
+metric='euclidean',linkage='ward')
+dataset['Cluster'] = model.fit_predict(X_scaled)
+print("\nCustomer Clusters by Region:")
+print(dataset[['Region', 'Fresh', 'Milk', 'Grocery','Frozen',
+'Detergents_Paper', 'Delicassen', 'Cluster']])
+print("\nRegion-wise Cluster Count:")
+print(pd.crosstab(dataset['Region'], dataset['Cluster']))
+plt.figure(figsize=(8, 5))
+plt.scatter( dataset['Fresh'], dataset['Milk'], c=dataset['Cluster'],
+cmap='rainbow')
+plt.title("Agglomerative Clustering")
+plt.xlabel("Fresh Spending")
+plt.ylabel("Milk Spending")
+plt.show()
