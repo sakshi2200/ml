@@ -23,3 +23,37 @@ new_house = pd.DataFrame( [[6.5, 5.0, 15.0]],columns=['RM', 'LSTAT',
 new_house_poly = poly.transform(new_house)
 prediction = model.predict(new_house_poly)
 print("\nPredicted House Price:", prediction[0])
+
+
+#q2
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, classification_report,
+confusion_matrix
+import matplotlib.pyplot as plt
+import seaborn as sns
+data = pd.read_csv('data_banknote_authentication.csv')
+data.columns = ['Variance', 'Skewness', 'Curtosis', 'Entropy',
+'Class']
+print(data.head())
+X = data.drop('Class', axis=1)
+y = data['Class']
+X_train, X_test, y_train, y_test = train_test_split(X, y,
+test_size=0.3, random_state=42)
+clf = DecisionTreeClassifier(random_state=42)
+clf.fit(X_train, y_train)
+y_pred = clf.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)
+print(f'Accuracy: {accuracy:.2f}')
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+conf_matrix = confusion_matrix(y_test, y_pred)
+plt.figure(figsize=(8, 6))
+sns.heatmap(conf_matrix, annot=True, fmt='d', cmap='Blues',
+xticklabels=['Genuine', 'Forged'], yticklabels=['Genuine', 'Forged'])
+plt.ylabel('Actual')
+plt.xlabel('Predicted')
+plt.title('Confusion Matrix')
+plt.show()
