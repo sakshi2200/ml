@@ -20,3 +20,43 @@ print("Intercept:", mlr.intercept_)
 print("Coefficient:", mlr.coef_)
 predicted_price = mlr.predict([[1000, 2, 2, 0.50, 50]])
 print("Predicted House Price:", predicted_price)
+
+
+#q2
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import
+accuracy_score,classification_report,confusion_matrix
+df = pd.read_csv('crash.csv')
+print(df.head())
+print(df.isnull().sum())
+print(df.columns)
+X = df[['Age','Speed']]
+y = df['Survived']
+X_train,X_test,y_train,y_test =
+train_test_split(X,y,test_size=0.3,random_state=2,stratify=y)
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+LR = LogisticRegression()
+LR.fit(X_train_scaled,y_train)
+y_pred = LR.predict(X_test_scaled)
+accuracy = accuracy_score(y_test,y_pred)
+report = classification_report(y_test,y_pred)
+conf_matrix = confusion_matrix(y_test,y_pred)
+print(f"Accuracy: {accuracy}")
+print("Classification Report")
+print(report)
+print("Confusion Matrix:")
+print(conf_matrix)
+coefficients = LR.coef_[0]
+intercept = LR.intercept_
+print(f"Coefficients: {coefficients}")
+print(f"Intercept: {intercept}")
+sample = np.array([[22,65]])
+sample_df = pd.DataFrame([[22,65]], columns=['Age','speed'])
+y_pred = LR.predict(sample)
+print(y_pred)
