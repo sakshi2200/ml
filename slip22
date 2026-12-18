@@ -1,0 +1,15 @@
+#q2
+import pandas as pd
+from mlxtend.frequent_patterns import apriori, association_rules
+data = pd.read_csv("Groceries_dataset.csv")
+data = data.drop("Item(s)", axis=1)
+data = data.fillna("")
+for col in data.columns:
+data[col] = data[col] != ""
+frequent_items = apriori(data, min_support=0.25,use_colnames=True)
+print("Frequent Itemsets:")
+print(frequent_items)
+rules = association_rules( frequent_items, num_itemsets=len(data),
+metric="confidence", min_threshold=0.5)
+print("\nAssociation Rules:")
+print(rules[['antecedents', 'consequents', 'support', 'confidence']])
