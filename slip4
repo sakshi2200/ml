@@ -1,3 +1,21 @@
+#q1
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+data = pd.read_csv("Mall_Customers.csv")
+X = data[['Annual Income (k$)', 'Spending Score (1-100)']]
+kmeans = KMeans(n_clusters=5, random_state=42, n_init=10)
+data['Cluster'] = kmeans.fit_predict(X)
+print(data.head())
+plt.scatter(X.iloc[:, 0], X.iloc[:, 1], c=data['Cluster'],
+cmap='rainbow')
+plt.xlabel("Annual Income")
+plt.ylabel("Spending Score")
+plt.title("K-Means Clustering")
+plt.show()
+
+
+
 #q2
 import numpy as np
 import pandas as pd
