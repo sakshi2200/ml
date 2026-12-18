@@ -1,0 +1,18 @@
+#q2
+import pandas as pd
+data = pd.read_csv("weather_forecast.csv")
+print(data.head())
+X = data.drop('Play', axis=1)
+y = data['Play']
+X = pd.get_dummies(X)
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, y,
+test_size=0.2, random_state=42)
+from sklearn.naive_bayes import GaussianNB
+model = GaussianNB()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+from sklearn.metrics import accuracy_score
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("\nPredicted Values:")
+print(y_pred)
