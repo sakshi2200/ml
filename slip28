@@ -1,0 +1,45 @@
+#q1
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.pipeline import Pipeline
+from sklearn.metrics import accuracy_score, classification_report
+data = {
+'text': [
+'The stock market is down today due to global events.',
+'The local team won the championship game last night.',
+'New technology advances are changing the landscape of the
+industry.',
+'Stock market hits record highs',
+'New technology in smartphone',
+'Political unrest in the capital city',
+],
+'category': [
+'Finance',
+'Sports',
+'Technology',
+'Business',
+'Technology',
+'Politics'
+]
+}
+df = pd.DataFrame(data)
+X = df['text']
+y = df['category']
+X_train, X_test, y_train, y_test = train_test_split(X, y,
+test_size=0.2, random_state=42)
+pipeline = Pipeline([
+('vect', CountVectorizer()),
+('clf', MultinomialNB()),
+])
+pipeline.fit(X_train, y_train)
+y_pred = pipeline.predict(X_test)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("\nClassification Report:\n", classification_report(y_test,
+y_pred))
+sample_text = ["The new smartphone release is generating a lot of
+buzz."]
+predicted_category = pipeline.predict(sample_text)
+print(f'\nPredicted category for the sample text:
+{predicted_category[0]}')
