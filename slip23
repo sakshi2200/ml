@@ -31,3 +31,17 @@ for i in range(2):
 print("Level:", levels.iloc[i, 0])
 print("Linear Regression:", linear_salary[i])
 print("Polynomial Regression:", poly_salary[i])
+
+
+#q2
+import pandas as pd
+data = pd.read_csv("data.csv")
+print("Original Dataset:")
+print(data)
+print("\nNull Values:")
+print(data.isnull().sum())
+data = data.dropna()
+print("\nDataset After Removing Null Values:")
+print(data)
+print("\nRemaining Null Values:")
+print(data.isnull().sum())
