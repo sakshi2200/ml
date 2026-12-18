@@ -43,3 +43,49 @@ buzz."]
 predicted_category = pipeline.predict(sample_text)
 print(f'\nPredicted category for the sample text:
 {predicted_category[0]}')
+
+
+#q2
+import pandas as pd
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+iris = load_iris()
+X = iris.data
+y = iris.target
+df =pd.DataFrame(X, columns=iris.feature_names)
+df['target']=y
+print(df.head())
+X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=0.3,rando
+m_state=42)
+scaler=StandardScaler()
+X_train_scaled=scaler.fit_transform(X_train)
+X_test_scaled=scaler.transform(X_test)
+svm_linear=SVC(kernel='linear')
+svm_linear.fit(X_train_scaled,y_train)
+y_pred_linear=svm_linear.predict(X_test_scaled)
+accuracy_linear=accuracy_score(y_test,y_pred_linear)
+print(f"Accuracy with Lienar Kernal:{accuracy_linear:2f}")
+svm_poly=SVC(kernel='poly',degree=3)
+svm_poly.fit(X_train_scaled,y_train)
+y_pred_poly=svm_poly.predict(X_test_scaled)
+accuracy_poly=accuracy_score(y_test,y_pred_poly)
+print(f"Accuracy with Lienar Kernal:{accuracy_poly:2f}")
+svm_rbf=SVC(kernel='rbf')
+svm_rbf.fit(X_train_scaled,y_train)
+y_pred_rbf=svm_rbf.predict(X_test_scaled)
+accuracy_rbf=accuracy_score(y_test,y_pred_rbf)
+print(f"Accuracy with Lienar Kernal:{accuracy_rbf:2f}")
+new_data=[[6.6,3.0,4.3,2.0]]
+new_data_scaled=scaler.transform(new_data)
+prediction_linear=svm_linear.predict(new_data_scaled)
+prediction_poly=svm_poly.predict(new_data_scaled)
+prediction_rbf=svm_rbf.predict(new_data_scaled)
+print(f"Prediction with Linear Kernal:
+{iris.target_names[prediction_linear][0]}")
+print(f"Prediction with Polynomial Kernal:
+{iris.target_names[prediction_poly][0]}")
+print(f"Prediction with RBF Kernal:{iris.target_names[prediction_rbf]
+[0]}")
