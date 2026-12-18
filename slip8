@@ -43,3 +43,35 @@ buzz."]
 predicted_category = pipeline.predict(sample_text)
 print(f'\nPredicted category for the sample text:
 {predicted_category[0]}')
+
+
+#q2
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+data = pd.read_csv("weather_forecast.csv")
+data = data.dropna()
+le = LabelEncoder()
+for col in data.columns:
+data[col] = le.fit_transform(data[col])
+X = data.iloc[:, :-1]
+y = data.iloc[:, -1]
+X_train, X_test, y_train, y_test = train_test_split( X, y,
+test_size=0.2, random_state=42)
+model = DecisionTreeClassifier(criterion='entropy', random_state=42)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+new_data = pd.DataFrame(
+[[
+le.fit_transform(data['Outlook'].unique())[0],
+le.fit_transform(data['Temperature'].unique())[0],
+le.fit_transform(data['Humidity'].unique())[0],
+le.fit_transform(data['Wind'].unique())[0]
+]],
+columns=X.columns
+)
+prediction = model.predict(new_data)
+print("Play Tennis:", "Yes" if prediction[0] == 1 else "No")
