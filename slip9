@@ -1,0 +1,28 @@
+#q1
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import *
+df=pd.read_csv("boston_houses.csv")
+print(df.head())
+print(df.columns)
+df=df[['RM','MEDV']]
+x=df[['RM']]
+y=df['MEDV']
+x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.3,rando
+m_state=42)
+scaler=StandardScaler()
+x_train_scaled=scaler.fit_transform(x_train)
+x_test_scaled=scaler.transform(x_test)
+ridge=Ridge(alpha=1.0)
+ridge.fit(x_train_scaled,y_train)
+x_new=scaler.transform([[5]])
+price_ridge=ridge.predict(x_new)
+print(f"Ridge Regression predicted price for a house with 5 rooms :$
+{price_ridge[0]:.2f}")
+lasso=Lasso(alpha=0.1)
+lasso.fit(x_train_scaled,y_train)
+price_lasso=lasso.predict(x_new)
+print(f"Lasso Regression predicted price for a house with 5 rooms :$
+{price_lasso[0]:.2f}")
