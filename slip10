@@ -1,0 +1,77 @@
+#q1
+import pandas as pd 
+from sklearn.datasets import load_iris 
+from sklearn.preprocessing import StandardScaler 
+from sklearn.decomposition import PCA 
+import matplotlib.pyplot as plt 
+import seaborn as sns  
+ iris = load_iris() 
+X = iris.data 
+y = iris.target 
+target_names = iris.target_names 
+
+df = pd.DataFrame(X, columns=iris.feature_names) 
+df['target'] = y 
+print("🔹 First 5 rows of the Iris dataset:") 
+print(df.head()) 
+ scaler = StandardScaler() 
+X_scaled = scaler.fit_transform(X) 
+pca = PCA(n_components=2) 
+3q2X_pca = pca.fit_transform(X_scaled) 
+
+pca_df = pd.DataFrame(data=X_pca, columns=['PC1', 'PC2']) 
+pca_df['Target'] = y 
+print("\n✅ PCA Components:") 
+print(pca_df.head()) 
+ 
+plt.figure(figsize=(8,6)) 
+sns.scatterplot( 
+x='PC1', y='PC2', 
+hue='Target', 
+palette=['red', 'green', 'blue'], 
+data=pca_df, 
+legend='full' 
+) 
+plt.title('PCA - Iris Dataset (2 Principal Components)') 
+plt.xlabel('Principal Component 1') 
+plt.ylabel('Principal Component 2') 
+plt.show() 
+
+print("\n📊 Explained Variance Ratio of Each Component:") 
+print(pca.explained_variance_ratio_) 
+print(f"\n🔸 Total Variance Explained by 2 Components: 
+{sum(pca.explained_variance_ratio_)*100:.2f}%")
+
+#q2
+
+import pandas as pd 
+from sklearn.datasets import load_iris 
+from sklearn.preprocessing import LabelEncoder 
+import matplotlib.pyplot as plt 
+import seaborn as sns 
+
+iris = load_iris() 
+# Create DataFrame 
+df = pd.DataFrame(iris.data, columns=iris.feature_names) 
+df['species'] = iris.target_names[iris.target] 
+print("🔹 First 5 Rows of Iris Dataset:") 
+print(df.head()) 
+
+le = LabelEncoder() 
+df['species_num'] = le.fit_transform(df['species']) 
+print("\n✅ After Label Encoding (Categorical → Numeric):") 
+print(df[['species', 'species_num']].drop_duplicates()) 
+
+plt.figure(figsize=(8, 6)) 
+sns.scatterplot( 
+x=df['sepal length (cm)'], 
+y=df['sepal width (cm)'], 
+hue=df['species'], 
+palette='viridis', 
+s=80 
+) 
+plt.title('Scatter Plot of Iris Dataset') 
+plt.xlabel('Sepal Length (cm)') 
+plt.ylabel('Sepal Width (cm)') 
+plt.legend(title='Species') 
+plt.show()
