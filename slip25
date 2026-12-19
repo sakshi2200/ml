@@ -1,0 +1,87 @@
+#q1
+import pandas as pd 
+import numpy as np 
+import matplotlib.pyplot as plt 
+from sklearn.linear_model import LinearRegression 
+from sklearn.preprocessing import PolynomialFeatures 
+from sklearn.metrics import r2_score 
+
+# You can also use: df = pd.read_csv("house_price.csv") 
+data = { 
+'Area': [800, 1000, 1200, 1500, 1800, 2000, 2500, 3000, 3500, 4000], 
+'Price': [180000, 200000, 230000, 260000, 290000, 320000, 360000, 400000, 450000, 
+500000] 
+} 
+df = pd.DataFrame(data) 
+print("🏠 House Price Dataset:") 
+print(df) 
+
+X = df[['Area']].values 
+y = df['Price'].values 
+
+poly = PolynomialFeatures(degree=3) 
+X_poly = poly.fit_transform(X) 
+model = LinearRegression() 
+model.fit(X_poly, y) 
+ 
+plt.scatter(X, y, color='red', label='Actual Data') 
+ 
+X_grid = np.arange(min(X), max(X), 50).reshape(-1, 1) 
+plt.plot(X_grid, model.predict(poly.transform(X_grid)), color='blue', label='Polynomial 
+Regression Curve') 
+plt.title("Polynomial Regression - House Price Prediction") 
+plt.xlabel("Area (sq. ft.)") 
+plt.ylabel("Price (₹)") 
+plt.legend() 
+plt.show() 
+
+area_test = np.array([[2700]]) 
+pred_price = model.predict(poly.transform(area_test))[0] 
+print(f"\n💰 Predicted Price for 2700 sq. ft. house: ₹{pred_price:,.2f}") 
+
+y_pred = model.predict(X_poly) 
+r2 = r2_score(y, y_pred) 
+print(f"\n📈 Model Accuracy (R² Score): {r2:.4f}") 
+ 
+ #q2
+ 
+import numpy as np 
+ 
+
+def sigmoid(x): 
+    return 1 / (1 + np.exp(-x)) 
+ 
+def relu(x): 
+    return np.maximum(0, x) 
+ 
+
+X = np.array([[0, 0], 
+              [0, 1], 
+              [1, 0], 
+              [1, 1]])     
+ 
+y = np.array([[0], [0], [0], [1]]) 
+ 
+ 
+np.random.seed(42) 
+input_neurons = 2 
+hidden_neurons = 3   # Hidden layer with 3 neurons 
+output_neurons = 1 
+
+W1 = np.random.randn(input_neurons, hidden_neurons) 
+b1 = np.zeros((1, hidden_neurons)) 
+W2 = np.random.randn(hidden_neurons, output_neurons) 
+b2 = np.zeros((1, output_neurons)) 
+
+Z1 = np.dot(X, W1) + b1 
+A1 = relu(Z1)           
+
+Z2 = np.dot(A1, W2) + b2 
+A2 = sigmoid(Z2)        
+
+print("🧾 Two-Layer Neural Network (ReLU + Sigmoid)\n") 
+print("Input (X):\n", X) 
+print("\nHidden Layer Weighted Sum (Z1):\n", Z1) 
+print("\nHidden Layer Output after ReLU (A1):\n", A1) 
+print("\nFinal Layer Weighted Sum (Z2):\n", Z2) 
+print("\nPredicted Output after Sigmoid (A2):\n", A2)
